@@ -1,4 +1,3 @@
-# Why to use Dynexpr?
 Let's compare the 3 ways using which we can generate expression for DynamoDB:
 1. plain string expression
 2. [expression](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation) package provided by AWS SDK
