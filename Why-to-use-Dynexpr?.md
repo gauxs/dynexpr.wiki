@@ -58,12 +58,12 @@ type Person struct {
 ```
 </details>
 
-## Approach I: Plain string expression
+# Approach I: Plain string expression
 ### Ease of use
 We need to take care of the syntax. 
 
-### Readability
+## Readability
 It is difficult to read and understand the expression. For example:
 
-### Maintainability
+## Maintainability
 It is error-prone and difficult to maintain.
