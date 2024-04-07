@@ -118,13 +118,13 @@ var (
     conditionBuilder = conditionBuilder.And(...) // create a new condition and assign back to existing variable which will be used to create the final expression
 ```
 
-# Comparison: AWS SDK expression package & Dynexpr
+# Comparison: aws expression package & dynexpr
 
 Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder` & `UpdateBuilder` via both aws expression and dynexpr.
 
-## Projection Expression
+## Projection Expression Generation
 
-### AWS SDK expression package
+### via aws expression package
 
 ```go
     // DocumentPath of DDB items
@@ -153,7 +153,7 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 	)
 ```
 
-### Dynexpr
+### via dynexpr
 
 ```go
     rootExpBldr.PK.Project()
@@ -176,11 +176,17 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 	familyDetails.Children.Index(10).AR().Name.Project()
 ```
 
-## Key/Condition Expression
+## Key/Condition Expression Generation
 
-### AWS SDK expression package
+### via aws expression package
 
 ```go
+    // DocumentPath of DDB items
+    var (
+        PKDocumentPath            = "pk"
+        ...
+    )
+
     keyConditionBuilder = keyConditionBuilder.And(
 		expression.Key(documentpaths.PKDocumentPath).Equal(expression.Value("PartionValue")))
 	keyConditionBuilder = keyConditionBuilder.And(
@@ -198,7 +204,7 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 
 ```
 
-### Dynexpr
+### via dynexpr
 
 ```go
     rootExpBldr.PK.AndWithCondition()(
@@ -222,11 +228,17 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 
 ```
 
-## Update Expression
+## Update Expression Generation
 
-### AWS SDK expression package
+### via aws expression package
 
 ```go
+    // DocumentPath of DDB items
+    var (
+        PKDocumentPath            = "pk"
+        ...
+    )
+
     updateBuilder = updateBuilder.Add(expression.Name(documentpaths.NameDocumentPath), expression.Value("New Name"))
 	updateBuilder = updateBuilder.Set(expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
 		expression.Value("NewBankAccntNumber"))
@@ -234,7 +246,7 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 		expression.Value(CURRENT))
 ```
 
-### Dynexpr
+### via dynexpr
 
 ```go
     rootExpBldr.Name.AddValue(dynexpr.UPDATE_SET, "New Name")
