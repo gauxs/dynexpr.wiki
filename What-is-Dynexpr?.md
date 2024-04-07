@@ -1,1 +1,3 @@
 Dynexpr simplifies the creation of DynamoDB expressions by performing code generation on Go structs representing DynamoDB items. It offers convenient methods to generate expressions for DynamoDB, streamlining the process of building complex queries.
+
+Dynexpr will perform code generation which will generate models of DDB items tighlty copouled with `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder&UpdateBuilder`. It will handle document path construction for us, there is no need to maintain document path separately.
