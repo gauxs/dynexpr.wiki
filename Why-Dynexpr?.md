@@ -62,7 +62,7 @@ type Person struct {
 
 </details>
 
-# Approach I: Plain string expression
+# Plain string expression
 
 Suppose we want to perform follwoing operation on the above `Person` model:
 
@@ -72,12 +72,38 @@ Suppose we want to perform follwoing operation on the above `Person` model:
 
 The expression for the above operation will be:
 
-1. Key Condition Expression: `(#1 = :1) AND (begins_with (#2, :2))"`
+1. Key Condition Expression: `(#1 = :1) AND (begins_with (#2, :2))`
 2. Condition Expression: `begins_with (#0, :0)`
 3. Atribute Values: `{":0":{"B":null,"BOOL":null,"BS":null,"L":null,"M":null,"N":null,"NS":null,"NULL":null,"S":"NamePrefix","SS":null},":1":{"B":null,"BOOL":null,"BS":null,"L":null,"M":null,"N":null,"NS":null,"NULL":null,"S":"PartionValue","SS":null},":2":{"B":null,"BOOL":null,"BS":null,"L":null,"M":null,"N":null,"NS":null,"NULL":null,"S":"SortKeyPrefix","SS":null}}`
 
 We can see that expression on only 3 attributes requires us to maintain large amount of text and the scope of error increases with this approach. `Ease of use` is reduced because of writing long expression which also reduces `Readability`. `Maintainability` becomes very hard when we have to modify our expression.
 
-# Approach II: AWS SDK expression package
+# AWS SDK expression package
 
-When using [expression package](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation)
+1. When using [expression package](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation) we have to maintain document path of each attribute so if we have 50+ attributes we will need 50+ document path variables one for each `leaf attributes`. Document path of the above model:
+
+```go
+package documentpaths
+
+// DocuemntPath of DDB items
+var (
+	PKDocumentPath            = "pk"
+	SKDocumentPath            = "sk"
+	NameDocumentPath          = "name"
+	BankDetailsDocumentPath   = "bank_details"
+	FamilyDetailsDocumentPath = "family_details"
+	PhoneNosDocumentPath      = "phone_nos"
+
+	BankDetailsAccountsDocumentPath    = "bank_details.accounts"   // since this is a list it's not usable as is, we have to append index
+	FamilyDetailsChildrenDocumentPath  = "family_details.children" // since this is a list it's not usable as is, we have to append index
+	FamilyDetailsIsMarriedDocumentPath = "family_details.is_married"
+
+	BankDetailsAccountsBankAccountNumberDocumentPath = "bank_details.accounts[%s].bank_account_number"
+	BankDetailsAccountsAccountTypeDocumentPath       = "bank_details.accounts[%s].account_type"
+
+	FamilyDetailsChildrenNameDocumentPath = "family_details.children[%s].name"
+	FamilyDetailsChildrenDOBDocumentPath  = "family_details.children[%s].dob"
+)
+```
+
+2. We have to maintain expression package builder objects i.e. `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder` & `UpdateBuilder`. All the expression will have to stored in these objects which will then finally be passed to the main expression builder i.e. expression.NewBuilder()
