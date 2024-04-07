@@ -133,46 +133,46 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
     )
 
     projectionBuilder = projectionBuilder.AddNames(
-		expression.Name(documentpaths.PKDocumentPath),
-		expression.Name(documentpaths.SKDocumentPath),
-		expression.Name(documentpaths.NameDocumentPath),
+        expression.Name(documentpaths.PKDocumentPath),
+        expression.Name(documentpaths.SKDocumentPath),
+        expression.Name(documentpaths.NameDocumentPath),
 
-		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "1")),
-		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
-		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "3")),
-		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "3")),
-		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "5")),
-		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "5")),
+        expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "1")),
+        expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
+        expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "3")),
+        expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "3")),
+        expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "5")),
+        expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "5")),
 
-		expression.Name(documentpaths.FamilyDetailsIsMarriedDocumentPath),
-		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenDOBDocumentPath, "2")),
-		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "2")),
-		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenDOBDocumentPath, "10")),
-		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "10")),
-	)
+        expression.Name(documentpaths.FamilyDetailsIsMarriedDocumentPath),
+        expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenDOBDocumentPath, "2")),
+        expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "2")),
+        expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenDOBDocumentPath, "10")),
+        expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "10")),
+    )
 ```
 
 ### via dynexpr
 
 ```go
     rootExpBldr.PK.Project()
-	rootExpBldr.SK.Project()
-	rootExpBldr.Name.Project()
+    rootExpBldr.SK.Project()
+    rootExpBldr.Name.Project()
 
-	bankdetailsAccounts := rootExpBldr.BankDetails.AR().Accounts
-	bankdetailsAccounts.Index(1).AR().AccountType.Project()
-	bankdetailsAccounts.Index(1).AR().BankAccountNumber.Project()
-	bankdetailsAccounts.Index(3).AR().AccountType.Project()
-	bankdetailsAccounts.Index(3).AR().BankAccountNumber.Project()
-	bankdetailsAccounts.Index(5).AR().AccountType.Project()
-	bankdetailsAccounts.Index(5).AR().BankAccountNumber.Project()
+    bankdetailsAccounts := rootExpBldr.BankDetails.AR().Accounts
+    bankdetailsAccounts.Index(1).AR().AccountType.Project()
+    bankdetailsAccounts.Index(1).AR().BankAccountNumber.Project()
+    bankdetailsAccounts.Index(3).AR().AccountType.Project()
+    bankdetailsAccounts.Index(3).AR().BankAccountNumber.Project()
+    bankdetailsAccounts.Index(5).AR().AccountType.Project()
+    bankdetailsAccounts.Index(5).AR().BankAccountNumber.Project()
 
-	familyDetails := rootExpBldr.FamilyDetails.AR()
-	familyDetails.IsMarried.Project()
-	familyDetails.Children.Index(2).AR().DOB.Project()
-	familyDetails.Children.Index(2).AR().Name.Project()
-	familyDetails.Children.Index(10).AR().DOB.Project()
-	familyDetails.Children.Index(10).AR().Name.Project()
+    familyDetails := rootExpBldr.FamilyDetails.AR()
+    familyDetails.IsMarried.Project()
+    familyDetails.Children.Index(2).AR().DOB.Project()
+    familyDetails.Children.Index(2).AR().Name.Project()
+    familyDetails.Children.Index(10).AR().DOB.Project()
+    familyDetails.Children.Index(10).AR().Name.Project()
 ```
 
 ## Key/Condition Expression Generation
@@ -188,16 +188,16 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 
     keyConditionBuilder = keyConditionBuilder.And(
 		expression.Key(documentpaths.PKDocumentPath).Equal(expression.Value("PartionValue")))
-	keyConditionBuilder = keyConditionBuilder.And(
+    keyConditionBuilder = keyConditionBuilder.And(
 		expression.Key(documentpaths.SKDocumentPath).BeginsWith("SortKeyPrefix"))
-	conditionBuilder = conditionBuilder.And(
+    conditionBuilder = conditionBuilder.And(
 		expression.Name(documentpaths.NameDocumentPath).BeginsWith("NamePrefix"))
-	conditionBuilder = conditionBuilder.And(
+    conditionBuilder = conditionBuilder.And(
 		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")).AttributeExists())
-	conditionBuilder = conditionBuilder.And(
+    conditionBuilder = conditionBuilder.And(
 		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")).
 			Equal(expression.Value("SomeBankAccntNumber")))
-	conditionBuilder = conditionBuilder.And(
+    conditionBuilder = conditionBuilder.And(
 		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "2")).
 			Equal(expression.Value("ChildrenName")))
 
