@@ -112,6 +112,11 @@ var (
     conditionBuilder = conditionBuilder.And(...) // create a new condition and assign back to existing variable which will be used to create the final expression
 ```
 
+# Dynexpr
+
+1. `Dynexpr will perform code generation which will generate models of DDB items tighlty copouled with `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder`&`UpdateBuilder`.
+2. It will handle document path construction for us, there is no need to maintain document path separately.
+
 # Comparison: aws expression package & dynexpr
 
 Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder` & `UpdateBuilder` via both aws expression and dynexpr.
