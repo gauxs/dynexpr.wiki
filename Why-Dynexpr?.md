@@ -117,7 +117,7 @@ var (
 1. `Dynexpr will perform code generation which will generate models of DDB items tighlty copouled with `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder`&`UpdateBuilder`.
 2. It will handle document path construction for us, there is no need to maintain document path separately.
 
-# Comparison: aws expression package & dynexpr
+# Comparison: expression package & dynexpr
 
 Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder` & `UpdateBuilder` via both aws expression and dynexpr.
 
@@ -208,22 +208,22 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 ```go
     rootExpBldr.PK.AndWithCondition()(
 		rootExpBldr.PK.GetKeyBuilder().Equal(expression.Value("PartionValue")))
-	rootExpBldr.SK.AndWithCondition()(
+    rootExpBldr.SK.AndWithCondition()(
 		rootExpBldr.SK.GetKeyBuilder().BeginsWith("SortKeyPrefix"))
-	rootExpBldr.Name.AndWithCondition()(
+    rootExpBldr.Name.AndWithCondition()(
 		rootExpBldr.Name.GetNameBuilder().BeginsWith("NamePrefix"))
 
-	bankAccount1AccntNumber := bankdetailsAccounts.Index(1).AR().BankAccountNumber
-	bankAccount1AccntNumber.
+    bankAccount1AccntNumber := bankdetailsAccounts.Index(1).AR().BankAccountNumber
+    bankAccount1AccntNumber.
 		AndWithCondition()(expression.ConditionBuilder(
-            bankAccount1AccntNumber.GetNameBuilder().AttributeExists()))
-	bankAccount1AccntNumber.
+                    bankAccount1AccntNumber.GetNameBuilder().AttributeExists()))
+    bankAccount1AccntNumber.
 		AndWithCondition()(expression.ConditionBuilder(
-            bankAccount1AccntNumber.GetNameBuilder().Equal(expression.Value("SomeBankAccntNumber"))))
-	familyDetailsChil2Name := familyDetails.Children.Index(2).AR().Name
-	familyDetailsChil2Name.
+                    bankAccount1AccntNumber.GetNameBuilder().Equal(expression.Value("SomeBankAccntNumber"))))
+    familyDetailsChil2Name := familyDetails.Children.Index(2).AR().Name
+    familyDetailsChil2Name.
 		AndWithCondition()(expression.ConditionBuilder(familyDetailsChil2Name.GetNameBuilder().
-        Equal(expression.Value("ChildrenName"))))
+                    Equal(expression.Value("ChildrenName"))))
 
 ```
 
@@ -239,9 +239,9 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
     )
 
     updateBuilder = updateBuilder.Add(expression.Name(documentpaths.NameDocumentPath), expression.Value("New Name"))
-	updateBuilder = updateBuilder.Set(expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
+    updateBuilder = updateBuilder.Set(expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
 		expression.Value("NewBankAccntNumber"))
-	updateBuilder = updateBuilder.Set(expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
+    updateBuilder = updateBuilder.Set(expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
 		expression.Value(CURRENT))
 ```
 
@@ -249,6 +249,13 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 
 ```go
     rootExpBldr.Name.AddValue(dynexpr.UPDATE_SET, "New Name")
-	bankdetailsAccounts.AR().BankAccountNumber.AddValue(dynexpr.UPDATE_SET, "NewBankAccntNumber")
-	bankdetailsAccounts.AR().AccountType.AddValue(dynexpr.UPDATE_SET, CURRENT)
+    bankdetailsAccounts.AR().BankAccountNumber.AddValue(dynexpr.UPDATE_SET, "NewBankAccntNumber")
+    bankdetailsAccounts.AR().AccountType.AddValue(dynexpr.UPDATE_SET, CURRENT)
 ```
+
+# Which to use?
+
+It depends on usecase:
+
+1.  If you DDB schema is heavy(greater than 25 attributes) then [dynexpr](https://github.com/gauxs/dynexpr) is more apt else [expression package](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation) will be sufficient
+2.  If you dont want to maintain document path then [dynexpr](https://github.com/gauxs/dynexpr) is more apt else [expression package](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation) is more apt
