@@ -1,19 +1,13 @@
 Let's compare the 3 ways using which we can generate expression for DynamoDB:
 
 1. plain string expression
-2. [expression](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation) package provided by AWS SDK
+2. [expression package](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation) provided by AWS SDK
 3. [dynexpr](https://github.com/gauxs/dynexpr)
-
-We will compare these 3 ways based on the following criteria:
-
-1. Ease of use
-2. Readability
-3. Maintainability
 
 <details>
 
 <summary>
-*** We will use the following `Person` model for our comparison ***
+    ---------------------------------------- Person Model ----------------------------------------
 </summary>
 
 ```go
