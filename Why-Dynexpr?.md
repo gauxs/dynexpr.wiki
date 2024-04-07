@@ -76,6 +76,8 @@ The expression for the above operation will be:
 2. Condition Expression: `begins_with (#0, :0)`
 3. Atribute Values: `{":0":{"B":null,"BOOL":null,"BS":null,"L":null,"M":null,"N":null,"NS":null,"NULL":null,"S":"NamePrefix","SS":null},":1":{"B":null,"BOOL":null,"BS":null,"L":null,"M":null,"N":null,"NS":null,"NULL":null,"S":"PartionValue","SS":null},":2":{"B":null,"BOOL":null,"BS":null,"L":null,"M":null,"N":null,"NS":null,"NULL":null,"S":"SortKeyPrefix","SS":null}}`
 
-We can see that expression on only 3 attributes requires us to maintain large amount of text and the scope of error increases with this approach. `Ease of use`, `Readability` and `Maintainability` all takes a hit.
+We can see that expression on only 3 attributes requires us to maintain large amount of text and the scope of error increases with this approach. `Ease of use` is reduced because of writing long expression which also reduces `Readability`. `Maintainability` becomes very hard when we have to modify our expression.
 
 # Approach II: AWS SDK expression package
+
+When using [expression package](https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/dynamodb/expression#section-documentation)
