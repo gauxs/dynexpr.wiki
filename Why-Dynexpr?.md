@@ -107,3 +107,13 @@ var (
 ```
 
 2. We have to maintain expression package builder objects i.e. `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder` & `UpdateBuilder`. All the expression will have to stored in these objects which will then finally be passed to the main expression builder i.e. expression.NewBuilder()
+
+```go
+    // maintaining individual builder objects which will be used to generate the final expression
+    projectionBuilder := expression.ProjectionBuilder{}
+	keyConditionBuilder := expression.KeyConditionBuilder{}
+	conditionBuilder := expression.ConditionBuilder{}
+	updateBuilder := expression.UpdateBuilder{}
+
+    conditionBuilder = conditionBuilder.And(...) // create a new condition and assign back to existing variable which will be used to create the final expression
+```
