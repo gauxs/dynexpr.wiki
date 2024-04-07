@@ -1,4 +1,4 @@
-# What is Dynexpr?
+## What is Dynexpr?
 
 Dynexpr simplifies the creation of DynamoDB expressions by performing code generation on Go structs representing DynamoDB items. It offers convenient methods to generate expressions for DynamoDB, streamlining the process of building complex queries.
 
