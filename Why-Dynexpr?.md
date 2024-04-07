@@ -175,3 +175,69 @@ Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBui
 	familyDetails.Children.Index(10).AR().DOB.Project()
 	familyDetails.Children.Index(10).AR().Name.Project()
 ```
+
+## Key/Condition Expression
+
+### AWS SDK expression package
+
+```go
+    keyConditionBuilder = keyConditionBuilder.And(
+		expression.Key(documentpaths.PKDocumentPath).Equal(expression.Value("PartionValue")))
+	keyConditionBuilder = keyConditionBuilder.And(
+		expression.Key(documentpaths.SKDocumentPath).BeginsWith("SortKeyPrefix"))
+	conditionBuilder = conditionBuilder.And(
+		expression.Name(documentpaths.NameDocumentPath).BeginsWith("NamePrefix"))
+	conditionBuilder = conditionBuilder.And(
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")).AttributeExists())
+	conditionBuilder = conditionBuilder.And(
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")).
+			Equal(expression.Value("SomeBankAccntNumber")))
+	conditionBuilder = conditionBuilder.And(
+		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "2")).
+			Equal(expression.Value("ChildrenName")))
+
+```
+
+### Dynexpr
+
+```go
+    rootExpBldr.PK.AndWithCondition()(
+		rootExpBldr.PK.GetKeyBuilder().Equal(expression.Value("PartionValue")))
+	rootExpBldr.SK.AndWithCondition()(
+		rootExpBldr.SK.GetKeyBuilder().BeginsWith("SortKeyPrefix"))
+	rootExpBldr.Name.AndWithCondition()(
+		rootExpBldr.Name.GetNameBuilder().BeginsWith("NamePrefix"))
+
+	bankAccount1AccntNumber := bankdetailsAccounts.Index(1).AR().BankAccountNumber
+	bankAccount1AccntNumber.
+		AndWithCondition()(expression.ConditionBuilder(
+            bankAccount1AccntNumber.GetNameBuilder().AttributeExists()))
+	bankAccount1AccntNumber.
+		AndWithCondition()(expression.ConditionBuilder(
+            bankAccount1AccntNumber.GetNameBuilder().Equal(expression.Value("SomeBankAccntNumber"))))
+	familyDetailsChil2Name := familyDetails.Children.Index(2).AR().Name
+	familyDetailsChil2Name.
+		AndWithCondition()(expression.ConditionBuilder(familyDetailsChil2Name.GetNameBuilder().
+        Equal(expression.Value("ChildrenName"))))
+
+```
+
+## Update Expression
+
+### AWS SDK expression package
+
+```go
+    updateBuilder = updateBuilder.Add(expression.Name(documentpaths.NameDocumentPath), expression.Value("New Name"))
+	updateBuilder = updateBuilder.Set(expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
+		expression.Value("NewBankAccntNumber"))
+	updateBuilder = updateBuilder.Set(expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
+		expression.Value(CURRENT))
+```
+
+### Dynexpr
+
+```go
+    rootExpBldr.Name.AddValue(dynexpr.UPDATE_SET, "New Name")
+	bankdetailsAccounts.AR().BankAccountNumber.AddValue(dynexpr.UPDATE_SET, "NewBankAccntNumber")
+	bankdetailsAccounts.AR().AccountType.AddValue(dynexpr.UPDATE_SET, CURRENT)
+```
