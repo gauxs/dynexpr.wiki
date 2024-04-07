@@ -85,7 +85,7 @@ We can see that expression on only 3 attributes requires us to maintain large am
 ```go
 package documentpaths
 
-// DocuemntPath of DDB items
+// DocumentPath of DDB items
 var (
 	PKDocumentPath            = "pk"
 	SKDocumentPath            = "sk"
@@ -116,4 +116,62 @@ var (
 	updateBuilder := expression.UpdateBuilder{}
 
     conditionBuilder = conditionBuilder.And(...) // create a new condition and assign back to existing variable which will be used to create the final expression
+```
+
+# Comparison: AWS SDK expression package & Dynexpr
+
+Lets generate expression of each type i.e. `ProjectionBuilder`, `KeyConditionBuilder`, `ConditionBuilder` & `UpdateBuilder` via both aws expression and dynexpr.
+
+## Projection Expression
+
+### AWS SDK expression package
+
+```go
+    // DocumentPath of DDB items
+    var (
+        PKDocumentPath            = "pk"
+        ...
+    )
+
+    projectionBuilder = projectionBuilder.AddNames(
+		expression.Name(documentpaths.PKDocumentPath),
+		expression.Name(documentpaths.SKDocumentPath),
+		expression.Name(documentpaths.NameDocumentPath),
+
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "1")),
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "1")),
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "3")),
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "3")),
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsAccountTypeDocumentPath, "5")),
+		expression.Name(fmt.Sprintf(documentpaths.BankDetailsAccountsBankAccountNumberDocumentPath, "5")),
+
+		expression.Name(documentpaths.FamilyDetailsIsMarriedDocumentPath),
+		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenDOBDocumentPath, "2")),
+		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "2")),
+		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenDOBDocumentPath, "10")),
+		expression.Name(fmt.Sprintf(documentpaths.FamilyDetailsChildrenNameDocumentPath, "10")),
+	)
+```
+
+### Dynexpr
+
+```go
+    rootExpBldr.PK.Project()
+	rootExpBldr.SK.Project()
+	rootExpBldr.Name.Project()
+
+	bankdetailsAccounts := rootExpBldr.BankDetails.AR().Accounts
+	bankdetailsAccounts.Index(1).AR().AccountType.Project()
+	bankdetailsAccounts.Index(1).AR().BankAccountNumber.Project()
+	bankdetailsAccounts.Index(3).AR().AccountType.Project()
+	bankdetailsAccounts.Index(3).AR().BankAccountNumber.Project()
+	bankdetailsAccounts.Index(5).AR().AccountType.Project()
+	bankdetailsAccounts.Index(5).AR().BankAccountNumber.Project()
+
+	familyDetails := rootExpBldr.FamilyDetails.AR()
+	familyDetails.IsMarried.Project()
+	familyDetails.Children.Index(2).AR().DOB.Project()
+	familyDetails.Children.Index(2).AR().Name.Project()
+	familyDetails.Children.Index(10).AR().DOB.Project()
+	familyDetails.Children.Index(10).AR().Name.Project()
 ```
